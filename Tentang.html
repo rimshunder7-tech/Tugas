@@ -5,7 +5,7 @@
   <meta name="description" content="Tentang Bulan Bakery, toko roti fresh setiap hari di Ketapang.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="rez.js" defer></script>
+  <script src="assets/js/main.js"></script>
   <style type="text/tailwindcss">
   @layer components {
   .navlink { @apply rounded-md px-3 py-2 text-sm font-medium transition hover:bg-amber-100 aria-[current=page]:font-bold aria-[current=page]:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:hover:bg-stone-700 dark:focus-visible:outline-amber-300; }
@@ -16,7 +16,6 @@
   </style>
   <link rel="icon" href="img/logo-bulan.svg" type="image/svg+xml">
   <title>Tentang | Bulan Bakery</title>
-  <a class="fixed right-4 top-4 z-40 rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white" href="admin/login.html">Login</a>
   <style>
     .bintang{position:relative;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.25rem}
     .bintang input{position:absolute;opacity:0}
@@ -36,7 +35,7 @@
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Bulan Bakery</h1>
   </header>
   <!-- nav: khusus buat kumpulan link navigasi, bukan buat teks biasa -->
-  <nav class="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-b border-amber-200 px-4 pb-4 dark:border-stone-700">
+  <nav aria-label="Navigasi utama" class="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-b border-amber-200 px-4 pb-4 dark:border-stone-700">
     <ul class="flex gap-1">
       <li><a class="navlink" href="index.html">Beranda</a></li>
       <li><a class="navlink" href="katalog.html">Produk</a></li>
@@ -148,52 +147,6 @@
         </div>
       </div>
     </section>
-    <script>
-      (function () {
-        var f = document.getElementById('form-masukan'), b = document.getElementById('isi-masukan'),
-            r = document.getElementById('ringkasan'), tx = document.getElementById('nilai-teks'),
-            k = 'masukan-bulan-bakery', d = [],
-            N = { 5: 'Sangat baik', 4: 'Baik', 3: 'Cukup', 2: 'Kurang', 1: 'Buruk' };
-        try { d = JSON.parse(localStorage.getItem(k)) || []; } catch (e) {}
-        function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
-        function bintang(n) {
-          var w = el('span'); w.setAttribute('aria-hidden', 'true');
-          w.appendChild(el('span', 'text-amber-600 dark:text-amber-400', '\u2605'.repeat(n)));
-          w.appendChild(el('span', 'text-stone-500', '\u2606'.repeat(5 - n)));
-          return w;
-        }
-        function teks() {
-          var c = f.querySelector('input[name=nilai]:checked');
-          tx.textContent = c ? c.value + ' - ' + N[c.value] : 'Belum dinilai';
-        }
-        function tampil() {
-          b.textContent = ''; r.textContent = '';
-          if (!d.length) {
-            var rr = el('tr'); var c = el('td', 'text-center', 'Belum ada masukan. Jadilah yang pertama.');
-            c.colSpan = 3; rr.appendChild(c); b.appendChild(rr);
-            r.textContent = 'Belum ada penilaian'; return;
-          }
-          var s = d.reduce(function (t, x) { return t + x.nilai; }, 0) / d.length;
-          r.appendChild(el('span', 'text-3xl font-bold', s.toFixed(1).replace('.', ',')));
-          var bw = bintang(Math.round(s)); bw.className = 'text-xl'; r.appendChild(bw);
-          r.appendChild(el('span', 'text-sm', 'dari ' + d.length + ' masukan'));
-          d.forEach(function (x) {
-            var rr = el('tr'), h = el('th', '', x.nama); h.scope = 'row'; rr.appendChild(h);
-            var c1 = el('td'); c1.appendChild(bintang(x.nilai)); c1.appendChild(el('span', 'ml-1', x.nilai + '/5')); rr.appendChild(c1);
-            rr.appendChild(el('td', '', x.pesan)); b.appendChild(rr);
-          });
-        }
-        f.addEventListener('change', teks);
-        f.addEventListener('submit', function (e) {
-          e.preventDefault();
-          d.unshift({ nama: f.nama.value.trim(), nilai: +f.nilai.value, pesan: f.pesan.value.trim() });
-          d = d.slice(0, 20);
-          try { localStorage.setItem(k, JSON.stringify(d)); } catch (e) {}
-          f.reset(); teks(); tampil();
-        });
-        tampil();
-      })();
-    </script>
   </main>
   <footer class="mx-auto mt-12 max-w-5xl border-t border-amber-200 px-4 py-8 text-center text-sm text-stone-700 dark:border-stone-700 dark:text-stone-300">
     <nav aria-label="Navigasi footer" class="mb-4">
@@ -211,5 +164,6 @@
     </p>
     <p class="mt-3">&copy; 2026 Bulan Bakery</p>
   </footer>
+  <a class="fixed right-4 top-4 z-40 rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" href="admin/login.html">Login</a>
 </body>
 </html>

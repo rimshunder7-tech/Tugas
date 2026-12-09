@@ -6,7 +6,7 @@
   <link rel="icon" href="../img/logo-bulan.svg" type="image/svg+xml">
   <title>Edit Produk | Admin Bulan Bakery</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="../rez.js" defer></script>
+  <script src="../assets/js/main.js"></script>
   <style type="text/tailwindcss">
     @layer components {
       .sidelink { @apply flex items-center rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-amber-100 [&[aria-current]]:bg-amber-700 [&[aria-current]]:text-white dark:hover:bg-stone-700 dark:[&[aria-current]]:bg-amber-500 dark:[&[aria-current]]:text-stone-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-300; }
@@ -60,11 +60,6 @@
         </fieldset>
         <p class="mt-6 flex flex-wrap gap-3"><button class="btn" type="submit">Simpan perubahan</button><a class="btn2" href="produk.html">Batal</a></p>
       </form>
-      <script>
-        const D={1: {"nama": "Coffee Buns", "kategori": "Roti manis", "harga": 15000, "status": "aktif", "deskripsi": "Roti manis bertekstur kontras, memadukan kelembutan roti di dalam dengan kerenyahan lapisan kopi di luar."}, 2: {"nama": "Kornet Coklat", "kategori": "Roti manis", "harga": 22000, "status": "aktif", "deskripsi": "Roti manis bergaya Jepang berbentuk tanduk dengan isian krim atau selai cokelat."}, 3: {"nama": "Croissant", "kategori": "Pastry", "harga": 20000, "status": "menipis", "deskripsi": "Kue kering berlapis asal Prancis dengan bentuk bulan sabit."}, 4: {"nama": "Cromboloni", "kategori": "Pastry", "harga": 32000, "status": "aktif", "deskripsi": "Pastry bulat berlapis ala croissant dengan isian krim lumer."}, 5: {"nama": "Pretzel", "kategori": "Pastry", "harga": 24000, "status": "habis", "deskripsi": "Kue panggang khas Eropa dengan bentuk simpul tali."}};
-        var id = new URLSearchParams(location.search).get('id'), p = D[id] || D[1];
-        Object.keys(p).forEach(function (k) { document.getElementById(k).value = p[k]; });
-      </script>
     </main>
   </div>
 </body>

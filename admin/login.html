@@ -6,7 +6,7 @@
   <link rel="icon" href="../img/logo-bulan.svg" type="image/svg+xml">
   <title>Masuk | Admin Bulan Bakery</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="../rez.js" defer></script>
+  <script src="../assets/js/main.js"></script>
   <style type="text/tailwindcss">
     @layer components {
       .sidelink { @apply flex items-center rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-amber-100 [&[aria-current]]:bg-amber-700 [&[aria-current]]:text-white dark:hover:bg-stone-700 dark:[&[aria-current]]:bg-amber-500 dark:[&[aria-current]]:text-stone-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:focus-visible:outline-amber-300; }
@@ -42,9 +42,6 @@
       <p class="mt-4 text-center text-sm text-stone-700 dark:text-stone-300">Login ini simulasi tampilan, belum terhubung ke server.</p>
       <p class="mt-2 text-center text-sm"><a class="underline" href="../index.html">Kembali ke situs</a></p>
     </div>
-    <script>
-      document.getElementById('form-login').addEventListener('submit', function (e) { e.preventDefault(); location.href = 'dashboard.html'; });
-    </script>
   </main>
 </body>
 </html>

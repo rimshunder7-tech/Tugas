@@ -9,7 +9,7 @@
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <!-- panggil file css, semua warna dan bentuk kotak diatur dari sini -->
         <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-        <script src="rez.js" defer></script>
+        <script src="assets/js/main.js"></script>
         <style type="text/tailwindcss">
           @layer components {
             .navlink { @apply rounded-md px-3 py-2 text-sm font-medium transition hover:bg-amber-100 aria-[current=page]:font-bold aria-[current=page]:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:hover:bg-stone-700 dark:focus-visible:outline-amber-300; }
@@ -22,7 +22,6 @@
     <link rel="icon" href="img/logo-bulan.svg" type="image/svg+xml">
   <!-- nama yang keliatan di tab -->
 <title>Bulan Bakery</title>
-<a class="fixed right-4 top-4 z-40 rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white" href="admin/login.html">Login</a>
 </head>
 <body class="bg-amber-50 font-sans text-stone-900 antialiased transition-colors duration-300 dark:bg-stone-900 dark:text-stone-100">
   <!-- skip link: elemen pertama yang kena Tab, sembunyi sampai difokus, lompat ke id di bawah -->
@@ -32,7 +31,7 @@
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Bulan Bakery</h1>
   </header>
   <!-- nav: khusus buat kumpulan link navigasi, bukan buat teks biasa -->
-  <nav class="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-b border-amber-200 px-4 pb-4 dark:border-stone-700">
+  <nav aria-label="Navigasi utama" class="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-b border-amber-200 px-4 pb-4 dark:border-stone-700">
     <ul class="flex gap-1">
       <li><a class="navlink" href="index.html" aria-current="page">Beranda</a></li>
       <li><a class="navlink" href="katalog.html">Produk</a></li>
@@ -151,5 +150,6 @@
     </p>
     <p class="mt-3">&copy; 2026 Bulan Bakery</p>
   </footer>
+  <a class="fixed right-4 top-4 z-40 rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" href="admin/login.html">Login</a>
 </body>
 </html>
