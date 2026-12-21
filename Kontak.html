@@ -5,34 +5,35 @@
   <meta name="description" content="Hubungi Bulan Bakery lewat email, telepon, atau form kontak.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/main.js"></script>
   <style type="text/tailwindcss">
   @layer components {
-  .navlink { @apply rounded-md px-3 py-2 text-sm font-medium transition hover:bg-amber-100 aria-[current=page]:font-bold aria-[current=page]:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:hover:bg-stone-700 dark:focus-visible:outline-amber-300; }
-  .btn { @apply inline-block rounded-lg bg-amber-700 px-5 py-2.5 font-semibold text-white shadow transition hover:bg-amber-800 hover:shadow-md active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:bg-amber-500 dark:text-stone-900 dark:hover:bg-amber-400 dark:focus-visible:outline-amber-300; }
-  .kartu { @apply overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-amber-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-stone-800 dark:ring-stone-700; }
-  .field { @apply w-full rounded-lg border border-stone-500 bg-white px-3 py-2 shadow-sm transition focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-600 [&:user-invalid]:border-red-700 dark:border-stone-400 dark:bg-stone-800; }
+  .navlink { @apply rounded-md px-3 py-2 text-sm font-medium transition hover:bg-brand-100 aria-[current=page]:font-bold aria-[current=page]:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300; }
+  .btn { @apply inline-block rounded-lg bg-brand-700 px-5 py-2.5 font-semibold text-white shadow transition hover:bg-brand-800 hover:shadow-md active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:bg-brand-500 dark:text-stone-900 dark:hover:bg-brand-400 dark:focus-visible:outline-brand-300; }
+  .kartu { @apply overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-brand-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-stone-800 dark:ring-stone-700; }
+  .field { @apply w-full rounded-lg border border-stone-500 bg-white px-3 py-2 shadow-sm transition focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-600 [&:user-invalid]:border-red-700 dark:border-stone-400 dark:bg-stone-800; }
   }
   </style>
   <link rel="icon" href="img/logo-bulan.svg" type="image/svg+xml">
   <title>Kontak | Bulan Bakery</title>
 </head>
-<body class="bg-amber-50 font-sans text-stone-900 antialiased transition-colors duration-300 dark:bg-stone-900 dark:text-stone-100">
+<body class="bg-brand-50 font-sans text-stone-900 antialiased transition-colors duration-300 dark:bg-stone-900 dark:text-stone-100">
   <!-- skip link: elemen pertama yang kena Tab, sembunyi sampai difokus, lompat ke id di bawah -->
-  <a class="skip-link sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-amber-700 focus:px-4 focus:py-2 focus:text-white" href="#konten-utama">Lompat ke konten utama</a>
+  <a class="skip-link sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white" href="#konten-utama">Lompat ke konten utama</a>
   <!-- header: bagian atas halaman, biasanya isinya logo dan nama situs -->
   <header class="mx-auto max-w-5xl px-4 pt-8">
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Bulan Bakery</h1>
   </header>
   <!-- nav: khusus buat kumpulan link navigasi, bukan buat teks biasa -->
-  <nav aria-label="Navigasi utama" class="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-b border-amber-200 px-4 pb-4 dark:border-stone-700">
-    <ul class="flex gap-1">
-      <li><a class="navlink" href="index.html">Beranda</a></li>
-      <li><a class="navlink" href="katalog.html">Produk</a></li>
-      <li><a class="navlink" href="tentang.html">Tentang</a></li>
-      <li><a class="navlink" href="kontak.html" aria-current="page">Kontak</a></li>
+  <nav aria-label="Navigasi utama" class="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-b border-brand-200 px-4 pb-4 dark:border-stone-700">
+    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-utama" class="rounded-lg border border-stone-500 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 md:hidden">Menu</button>
+    <ul id="menu-utama" class="order-last hidden w-full flex-col gap-1 md:order-first md:flex md:w-auto md:flex-row">
+      <li><a class="navlink block" href="index.html">Beranda</a></li>
+      <li><a class="navlink block" href="katalog.html">Produk</a></li>
+      <li><a class="navlink block" href="tentang.html">Tentang</a></li>
+      <li><a class="navlink block" href="kontak.html" aria-current="page">Kontak</a></li>
     </ul>
-    <button id="tema" type="button" aria-pressed="false" class="rounded-lg border border-stone-500 px-3 py-2 text-sm transition hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:border-stone-400 dark:hover:bg-stone-700">Mode gelap</button>
+    <button id="tema" type="button" aria-pressed="false" class="rounded-lg border border-stone-500 px-3 py-2 text-sm transition hover:bg-brand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 dark:border-stone-400 dark:hover:bg-stone-700">Mode gelap</button>
   </nav>
   <main id="konten-utama" class="mx-auto grid max-w-5xl gap-6 px-4 py-10 md:grid-cols-3">
     <section class="md:col-span-2" aria-labelledby="judul-kontak">
@@ -61,42 +62,42 @@
     </aside>
     <section class="md:col-span-3" aria-labelledby="judul-faq">
       <h2 id="judul-faq" class="text-2xl font-semibold">Pertanyaan umum</h2>
-      <div data-accordion class="mt-4 divide-y divide-amber-200 overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-amber-200 dark:divide-stone-700 dark:bg-stone-800 dark:ring-stone-700">
+      <div data-accordion class="mt-4 divide-y divide-brand-200 overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-brand-200 dark:divide-stone-700 dark:bg-stone-800 dark:ring-stone-700">
         <div>
-          <h3><button type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-1" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-700 dark:hover:bg-stone-700 dark:focus-visible:outline-amber-300">Jam berapa toko buka?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
+          <h3><button type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-1" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-700 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300">Jam berapa toko buka?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
           <div id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden class="px-5 pb-4 text-stone-700 dark:text-stone-300"><p>Kami buka Senin sampai Sabtu, 06:30 sampai 19.00.</p></div>
         </div>
         <div>
-          <h3><button type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-2" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-700 dark:hover:bg-stone-700 dark:focus-visible:outline-amber-300">Bagaimana cara memesan?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
+          <h3><button type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-2" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-700 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300">Bagaimana cara memesan?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
           <div id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden class="px-5 pb-4 text-stone-700 dark:text-stone-300"><p>Hubungi kami lewat telepon atau email di halaman ini, atau isi form kontak dan kami akan membalas.</p></div>
         </div>
         <div>
-          <h3><button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-3" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-700 dark:hover:bg-stone-700 dark:focus-visible:outline-amber-300">Berapa lama roti bisa disimpan?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
+          <h3><button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-3" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-700 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300">Berapa lama roti bisa disimpan?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
           <div id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden class="px-5 pb-4 text-stone-700 dark:text-stone-300"><p>Tiap produk berbeda. Umumnya 2 sampai 7 hari di kulkas dalam wadah kedap udara, cek keterangan masa simpan di halaman Produk.</p></div>
         </div>
         <div>
-          <h3><button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-4" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-700 dark:hover:bg-stone-700 dark:focus-visible:outline-amber-300">Produk apa saja yang tersedia?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
+          <h3><button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-4" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-700 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300">Produk apa saja yang tersedia?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
           <div id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden class="px-5 pb-4 text-stone-700 dark:text-stone-300"><p>Coffee Buns, Kornet Coklat, Croissant, Cromboloni, dan Pretzel. Untuk stok terbaru, tanyakan lewat telepon.</p></div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="mx-auto mt-12 max-w-5xl border-t border-amber-200 px-4 py-8 text-center text-sm text-stone-700 dark:border-stone-700 dark:text-stone-300">
+  <footer class="mx-auto mt-12 max-w-5xl border-t border-brand-200 px-4 py-8 text-center text-sm text-stone-700 dark:border-stone-700 dark:text-stone-300">
     <nav aria-label="Navigasi footer" class="mb-4">
       <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 font-medium">
-        <li><a class="underline hover:text-amber-800 dark:hover:text-amber-300" href="index.html">Beranda</a></li>
-        <li><a class="underline hover:text-amber-800 dark:hover:text-amber-300" href="katalog.html">Produk</a></li>
-        <li><a class="underline hover:text-amber-800 dark:hover:text-amber-300" href="tentang.html">Tentang</a></li>
-        <li><a class="underline hover:text-amber-800 dark:hover:text-amber-300" href="kontak.html">Kontak</a></li>
+        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="index.html">Beranda</a></li>
+        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="katalog.html">Produk</a></li>
+        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="tentang.html">Tentang</a></li>
+        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="kontak.html">Kontak</a></li>
       </ul>
     </nav>
     <p class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-      <a class="underline hover:text-amber-800 dark:hover:text-amber-300" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a class="underline hover:text-amber-800 dark:hover:text-amber-300" href="mailto:halo@bulanbakery.id">halo@bulanbakery.id</a>
-      <a class="underline hover:text-amber-800 dark:hover:text-amber-300" href="tel:+62811900123">0811 900 1234</a>
+      <a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="mailto:halo@bulanbakery.id">halo@bulanbakery.id</a>
+      <a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="tel:+62811900123">0811 900 1234</a>
     </p>
     <p class="mt-3">&copy; 2026 Bulan Bakery</p>
   </footer>
-  <a class="fixed right-4 top-4 z-40 rounded-lg bg-amber-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700" href="admin/login.html">Login</a>
+  <a class="fixed right-4 top-4 z-40 rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700" href="admin/login.html">Login</a>
 </body>
 </html>

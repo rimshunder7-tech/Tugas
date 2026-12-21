@@ -1,58 +1,111 @@
 /* main.js: satu file untuk semua halaman (publik dan admin).
-   Isi: tema gelap, accordion FAQ, modal hapus, login, prefill edit, dan masukan pelanggan.
+   Isi: tema gelap, menu mobile, accordion eksklusif, tab, modal hapus, login, prefill edit, dan masukan pelanggan.
    Setiap bagian hanya jalan kalau elemennya ada di halaman itu. */
 
-if (window.tailwind) tailwind.config = { darkMode: 'class' };
+if (window.tailwind) tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: {"50": "#fffbeb", "100": "#fef3c7", "200": "#fde68a", "300": "#fcd34d", "400": "#fbbf24", "500": "#f59e0b", "600": "#d97706", "700": "#b45309", "800": "#92400e", "900": "#78350f"} } } } };
+
+/* Helper penyimpanan: aman kalau localStorage diblokir */
+function baca(kunci, cadangan) {
+  try { var v = localStorage.getItem(kunci); return v === null ? cadangan : v; } catch (e) { return cadangan; }
+}
+function tulis(kunci, nilai) {
+  try { localStorage.setItem(kunci, nilai); } catch (e) {}
+}
 
 /* Terapkan tema sebelum halaman digambar supaya tidak berkedip */
 (function () {
-  var simpan = null;
-  try { simpan = localStorage.getItem('tema'); } catch (e) {}
+  var simpan = baca('tema', null);
   var gelap = simpan === 'gelap' || (simpan === null && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', gelap);
 })();
 
-document.addEventListener('DOMContentLoaded', function () {
-  var $ = function (id) { return document.getElementById(id); };
-  function el(tag, kelas, teks) {
-    var e = document.createElement(tag);
-    if (kelas) e.className = kelas;
-    if (teks) e.textContent = teks;
-    return e;
-  }
+/* Helper DOM */
+function $(id) { return document.getElementById(id); }
+function semua(selektor, akar) { return Array.from((akar || document).querySelectorAll(selektor)); }
+function el(tag, kelas, teks) {
+  var e = document.createElement(tag);
+  if (kelas) e.className = kelas;
+  if (teks) e.textContent = teks;
+  return e;
+}
+/* Sinkronkan tombol pembuka (aria-expanded) dengan panelnya */
+function aturBuka(tombol, buka) {
+  var panel = $(tombol.getAttribute('aria-controls'));
+  tombol.setAttribute('aria-expanded', String(buka));
+  panel.classList.toggle('hidden', !buka);
+  panel.hidden = false;
+  var ikon = tombol.querySelector('[data-ikon]');
+  if (ikon) ikon.classList.toggle('rotate-180', buka);
+}
+function terbuka(tombol) { return tombol.getAttribute('aria-expanded') === 'true'; }
 
-  /* 1. Tombol mode gelap */
+function initTema() {
   var tombol = $('tema');
-  if (tombol) {
-    var tampilTema = function () {
-      var g = document.documentElement.classList.contains('dark');
-      tombol.setAttribute('aria-pressed', String(g));
-      tombol.textContent = g ? 'Mode terang' : 'Mode gelap';
-    };
-    tombol.addEventListener('click', function () {
-      var g = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('tema', g ? 'gelap' : 'terang'); } catch (e) {}
-      tampilTema();
-    });
-    tampilTema();
+  if (!tombol) return;
+  function tampil() {
+    var g = document.documentElement.classList.contains('dark');
+    tombol.setAttribute('aria-pressed', String(g));
+    tombol.textContent = g ? 'Mode terang' : 'Mode gelap';
   }
+  tombol.addEventListener('click', function () {
+    var g = document.documentElement.classList.toggle('dark');
+    tulis('tema', g ? 'gelap' : 'terang');
+    tampil();
+  });
+  tampil();
+}
 
-  /* 2. Accordion FAQ: tombol membuka dan menutup panelnya */
-  document.querySelectorAll('[data-accordion] button[aria-controls]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var buka = b.getAttribute('aria-expanded') === 'true';
-      b.setAttribute('aria-expanded', String(!buka));
-      $(b.getAttribute('aria-controls')).hidden = buka;
-      var ikon = b.querySelector('[data-ikon]');
-      if (ikon) ikon.classList.toggle('rotate-180', !buka);
+function initMenu() {
+  var tombol = $('menu-btn');
+  if (!tombol) return;
+  tombol.addEventListener('click', function () { aturBuka(tombol, !terbuka(tombol)); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && terbuka(tombol)) { aturBuka(tombol, false); tombol.focus(); }
+  });
+}
+
+/* Accordion eksklusif: hanya satu panel terbuka */
+function initAccordion() {
+  semua('[data-accordion]').forEach(function (grup) {
+    var daftar = semua('button[aria-controls]', grup);
+    daftar.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var buka = !terbuka(b);
+        daftar.forEach(function (x) { aturBuka(x, x === b && buka); });
+      });
     });
   });
+}
 
-  /* 3. Modal konfirmasi hapus (admin/produk.html) */
+/* Tab: klik, panah kiri/kanan, Home, End */
+function initTab() {
+  semua('[data-tab]').forEach(function (grup) {
+    var tabs = semua('[role=tab]', grup);
+    function pilih(t) {
+      tabs.forEach(function (x) {
+        var aktif = x === t;
+        x.setAttribute('aria-selected', String(aktif));
+        x.tabIndex = aktif ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !aktif;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pilih(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length;
+        var k = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+        if (k === undefined) return;
+        e.preventDefault(); pilih(tabs[k]); tabs[k].focus();
+      });
+    });
+  });
+}
+
+function initModalHapus() {
   var dlg = $('modal-hapus');
-  if (dlg) {
+  if (!dlg) return;
     var baris = null, nama = '', info = $('status-hapus');
-    document.querySelectorAll('[data-hapus]').forEach(function (b) {
+    semua('[data-hapus]').forEach(function (b) {
       b.addEventListener('click', function () {
         baris = b.closest('tr');
         nama = b.dataset.hapus;
@@ -73,34 +126,120 @@ document.addEventListener('DOMContentLoaded', function () {
       var r = dlg.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
     });
-  }
+}
 
-  /* 4. Login simulasi (admin/login.html) */
+function initLogin() {
   var fl = $('form-login');
   if (fl) fl.addEventListener('submit', function (e) { e.preventDefault(); location.href = 'dashboard.html'; });
+}
 
-  /* 5. Isi otomatis form edit dari ?id= (admin/edit-produk.html) */
-  if (/edit-produk/.test(location.pathname)) {
-    var D = {
-      1: { nama: 'Coffee Buns', kategori: 'Roti manis', harga: 15000, status: 'aktif', deskripsi: 'Roti manis bertekstur kontras, memadukan kelembutan roti di dalam dengan kerenyahan lapisan kopi di luar.' },
-      2: { nama: 'Kornet Coklat', kategori: 'Roti manis', harga: 22000, status: 'aktif', deskripsi: 'Roti manis bergaya Jepang berbentuk tanduk dengan isian krim atau selai cokelat.' },
-      3: { nama: 'Croissant', kategori: 'Pastry', harga: 20000, status: 'menipis', deskripsi: 'Kue kering berlapis asal Prancis dengan bentuk bulan sabit.' },
-      4: { nama: 'Cromboloni', kategori: 'Pastry', harga: 32000, status: 'aktif', deskripsi: 'Pastry bulat berlapis ala croissant dengan isian krim lumer.' },
-      5: { nama: 'Pretzel', kategori: 'Pastry', harga: 24000, status: 'habis', deskripsi: 'Kue panggang khas Eropa dengan bentuk simpul tali.' }
-    };
-    var p = D[new URLSearchParams(location.search).get('id')] || D[1];
-    Object.keys(p).forEach(function (k) { if ($(k)) $(k).value = p[k]; });
+/* Sumber data produk tunggal. Path berbeda untuk halaman di folder admin. */
+function ambilProduk(path) {
+  return fetch(path).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  });
+}
+
+function kartuProduk(p) {
+  var kartu = el('article', 'kartu');
+  var img = el('img', 'aspect-[4/3] w-full object-cover');
+  img.src = p.gambar; img.alt = p.alt; img.width = 400; img.height = 300;
+  var isi = el('div', 'p-5');
+  var judul = el('h3', 'text-xl font-semibold', p.nama);
+  if (p.terlaris) judul.appendChild(el('span', 'ml-2 rounded-full bg-brand-100 px-2.5 py-0.5 align-middle text-xs font-semibold text-brand-900', 'Terlaris'));
+  isi.append(judul,
+    el('p', 'mt-1 font-bold', 'Rp ' + p.harga.toLocaleString('id-ID')),
+    el('p', 'mt-1', p.deskripsi),
+    el('p', 'mt-3 text-sm', 'Berat bersih ' + p.berat + ' gram. Masa simpan: ' + p.masaSimpan));
+  var a = el('a', 'btn mt-4', 'Lihat detail');
+  a.href = 'detail.html?id=' + p.id;
+  isi.appendChild(a);
+  kartu.append(img, isi);
+  return kartu;
+}
+
+/* Search, filter, dan sort dijalankan berurutan pada data yang sama */
+function initKatalog() {
+  var daftar = $('daftar-produk');
+  if (!daftar) return;
+  var cari = $('cari'), filter = $('filter'), urut = $('urut'), status = $('status-katalog');
+  var data = [];
+  function render() {
+    var kata = cari.value.trim().toLowerCase();
+    var hasil = data.filter(function (p) {
+      return (p.nama + ' ' + p.deskripsi).toLowerCase().includes(kata) &&
+        (!filter.value || p.kategori === filter.value);
+    });
+    if (urut.value) hasil.sort(function (x, y) {
+      return urut.value === 'naik' ? x.harga - y.harga : y.harga - x.harga;
+    });
+    daftar.replaceChildren.apply(daftar, hasil.map(kartuProduk));
+    status.textContent = hasil.length ? 'Menampilkan ' + hasil.length + ' produk' : 'Produk tidak ditemukan. Coba kata atau kategori lain.';
   }
+  ambilProduk('assets/data/produk.json').then(function (json) {
+    data = json;
+    new Set(data.map(function (p) { return p.kategori; })).forEach(function (k) {
+      filter.add(new Option(k, k));
+    });
+    cari.addEventListener('input', render);
+    filter.addEventListener('change', render);
+    urut.addEventListener('change', render);
+    render();
+  }).catch(function () {
+    status.textContent = 'Produk gagal dimuat. Buka situs lewat Live Server, bukan klik dua kali file.';
+  });
+}
 
-  /* 6. Masukan pelanggan + rating (tentang.html) */
+/* detail.html?id=N menampilkan produk dengan id tersebut */
+function initDetail() {
+  if (!$('d-isi')) return;
+  var id = Number(new URLSearchParams(location.search).get('id') || 1);
+  ambilProduk('assets/data/produk.json').then(function (data) {
+    var p = data.find(function (x) { return x.id === id; });
+    if (!p) {
+      $('d-status').textContent = 'Produk tidak ditemukan. Pilih produk dari halaman Produk.';
+      $('d-remah').textContent = 'Tidak ditemukan';
+      return;
+    }
+    var teks = {
+      'd-remah': p.nama, 'd-nama': p.nama, 'd-deskripsi': p.deskripsi, 'd-tab-info': p.deskripsi,
+      'd-harga': 'Rp ' + p.harga.toLocaleString('id-ID'), 'd-berat': p.berat + ' gram',
+      'd-berat-foto': 'Berat bersih ' + p.berat + ' gram.',
+      'd-simpan': p.masaSimpan, 'd-tab-simpan': 'Masa simpan: ' + p.masaSimpan
+    };
+    Object.keys(teks).forEach(function (k) { $(k).textContent = teks[k]; });
+    $('d-gambar').src = p.gambar;
+    $('d-gambar').alt = p.alt;
+    document.title = p.nama + ' | Bulan Bakery';
+    $('d-isi').hidden = false;
+  }).catch(function () {
+    $('d-status').textContent = 'Detail gagal dimuat. Buka situs lewat Live Server.';
+  });
+}
+
+function initEditProduk() {
+  if (!/edit-produk/.test(location.pathname)) return;
+  ambilProduk('../assets/data/produk.json').then(function (data) {
+    var id = Number(new URLSearchParams(location.search).get('id'));
+    var p = data.find(function (x) { return x.id === id; }) || data[0];
+    ['nama', 'kategori', 'harga', 'status', 'deskripsi'].forEach(function (k) { $(k).value = p[k]; });
+  }).catch(function () {
+    $('nama').placeholder = 'Data gagal dimuat';
+  });
+}
+
+function initMasukan() {
   var f = $('form-masukan');
-  if (f) {
+  if (!f) return;
     var b = $('isi-masukan'), r = $('ringkasan'), tx = $('nilai-teks'), kunci = 'masukan-bulan-bakery', d = [];
     var N = { 5: 'Sangat baik', 4: 'Baik', 3: 'Cukup', 2: 'Kurang', 1: 'Buruk' };
-    try { d = JSON.parse(localStorage.getItem(kunci)) || []; } catch (e) {}
+    try { d = JSON.parse(baca(kunci, '[]')); } catch (e) {}
+    /* buang data rusak supaya tidak memicu error */
+    d = Array.isArray(d) ? d.filter(function (x) { return x && N[x.nilai]; }) : [];
     var bintang = function (n) {
       var w = el('span'); w.setAttribute('aria-hidden', 'true');
-      w.appendChild(el('span', 'text-amber-600 dark:text-amber-400', '\u2605'.repeat(n)));
+      w.appendChild(el('span', 'text-brand-600 dark:text-brand-400', '\u2605'.repeat(n)));
       w.appendChild(el('span', 'text-stone-500', '\u2606'.repeat(5 - n)));
       return w;
     };
@@ -131,9 +270,13 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       d.unshift({ nama: f.nama.value.trim(), nilai: +f.nilai.value, pesan: f.pesan.value.trim() });
       d = d.slice(0, 20);
-      try { localStorage.setItem(kunci, JSON.stringify(d)); } catch (err) {}
+      tulis(kunci, JSON.stringify(d));
       f.reset(); teks(); tampil();
     });
     tampil();
-  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  [initTema, initMenu, initAccordion, initTab, initModalHapus, initLogin, initEditProduk, initKatalog, initDetail, initMasukan]
+    .forEach(function (init) { init(); });
 });
