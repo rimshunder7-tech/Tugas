@@ -276,7 +276,65 @@ function initMasukan() {
     tampil();
 }
 
+/* Fitur tambahan: tombol "Kembali ke atas", muncul setelah scroll lebih dari 300px */
+function initKeAtas() {
+  var tombol = el('button', 'hidden fixed bottom-4 right-4 z-40 h-12 w-12 rounded-full bg-brand-700 text-xl font-bold text-white shadow-lg hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700', '\u2191');
+  tombol.type = 'button';
+  tombol.setAttribute('aria-label', 'Kembali ke atas');
+  document.body.appendChild(tombol);
+
+  function periksa() { tombol.classList.toggle('hidden', window.scrollY <= 300); }
+  window.addEventListener('scroll', periksa, { passive: true });
+  periksa();
+
+  tombol.addEventListener('click', function () {
+    /* hormati pengguna yang mematikan animasi di perangkatnya */
+    var tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: tenang ? 'auto' : 'smooth' });
+  });
+}
+
+/* Fitur tambahan: tombol "Salin nomor telepon". Pasang dengan <button data-salin="0812-3456-7890"> */
+function initSalin() {
+  var tombol = semua('[data-salin]');
+  if (!tombol.length) return;
+  var status = el('p', 'sr-only');
+  status.setAttribute('role', 'status');
+  document.body.appendChild(status);
+
+  function salin(teks) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(teks);
+    /* cadangan untuk halaman non-HTTPS atau browser lama */
+    return new Promise(function (ok, gagal) {
+      var t = document.createElement('textarea');
+      t.value = teks; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var berhasil = false;
+      try { berhasil = document.execCommand('copy'); } catch (e) {}
+      t.remove();
+      berhasil ? ok() : gagal();
+    });
+  }
+
+  tombol.forEach(function (b) {
+    var awal = b.textContent, timer;
+    b.addEventListener('click', function () {
+      salin(b.dataset.salin).then(function () {
+        b.textContent = 'Tersalin!';
+        status.textContent = 'Nomor ' + b.dataset.salin + ' tersalin ke papan klip.';
+      }).catch(function () {
+        b.textContent = 'Gagal menyalin';
+        status.textContent = 'Gagal menyalin nomor.';
+      }).then(function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { b.textContent = awal; }, 2000);
+      });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
-  [initTema, initMenu, initAccordion, initTab, initModalHapus, initLogin, initEditProduk, initKatalog, initDetail, initMasukan]
+  [initTema, initMenu, initAccordion, initTab, initModalHapus, initLogin, initEditProduk, initKatalog, initDetail, initMasukan, initKeAtas, initSalin]
     .forEach(function (init) { init(); });
 });
