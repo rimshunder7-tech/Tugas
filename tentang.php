@@ -1,22 +1,10 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="description" content="Tentang Bulan Bakery, toko roti fresh setiap hari di Ketapang.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="assets/main.js"></script>
-  <style type="text/tailwindcss">
-  @layer components {
-  .navlink { @apply rounded-md px-3 py-2 text-sm font-medium transition hover:bg-brand-100 aria-[current=page]:font-bold aria-[current=page]:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300; }
-  .btn { @apply inline-block rounded-lg bg-brand-700 px-5 py-2.5 font-semibold text-white shadow transition hover:bg-brand-800 hover:shadow-md active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 dark:bg-brand-500 dark:text-stone-900 dark:hover:bg-brand-400 dark:focus-visible:outline-brand-300; }
-  .kartu { @apply overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-brand-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-stone-800 dark:ring-stone-700; }
-  .field { @apply w-full rounded-lg border border-stone-500 bg-white px-3 py-2 shadow-sm transition focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-600 [&:user-invalid]:border-red-700 dark:border-stone-400 dark:bg-stone-800; }
-  }
-  </style>
-  <link rel="icon" href="img/logo-bulan.svg" type="image/svg+xml">
-  <title>Tentang | Bulan Bakery</title>
-  <style>
+<?php
+require_once __DIR__ . '/includes/functions.php';
+$judul = 'Tentang | Bulan Bakery';
+$deskripsi = 'Tentang Bulan Bakery, toko roti fresh setiap hari di Ketapang.';
+$aktif = 'tentang';
+$tambahanHead = <<<'HTML'
+<style>
     .bintang{position:relative;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.25rem}
     .bintang input{position:absolute;opacity:0}
     .bintang label{font-size:2.25rem;line-height:1;cursor:pointer;color:#78716c;transition:color .15s,transform .15s}
@@ -26,25 +14,10 @@
     .dark .bintang label:hover,.dark .bintang label:hover~label,.dark .bintang input:checked~label{color:#fbbf24}
     .dark .bintang input:focus-visible+label{outline-color:#fcd34d}
   </style>
-</head>
-<body class="bg-brand-50 font-sans text-stone-900 antialiased transition-colors duration-300 dark:bg-stone-900 dark:text-stone-100">
-  <!-- skip link: elemen pertama yang kena Tab, sembunyi sampai difokus, lompat ke id di bawah -->
-  <a class="skip-link sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white" href="#konten-utama">Lompat ke konten utama</a>
-  <!-- header: bagian atas halaman, biasanya isinya logo dan nama situs -->
-  <header class="mx-auto max-w-5xl px-4 pt-8">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Bulan Bakery</h1>
-  </header>
-  <!-- nav: khusus buat kumpulan link navigasi, bukan buat teks biasa -->
-  <nav aria-label="Navigasi utama" class="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 border-b border-brand-200 px-4 pb-4 dark:border-stone-700">
-    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-utama" class="rounded-lg border border-stone-500 px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 md:hidden">Menu</button>
-    <ul id="menu-utama" class="order-last hidden w-full flex-col gap-1 md:order-first md:flex md:w-auto md:flex-row">
-      <li><a class="navlink block" href="index.html">Beranda</a></li>
-      <li><a class="navlink block" href="katalog.html">Produk</a></li>
-      <li><a class="navlink block" href="tentang.html" aria-current="page">Tentang</a></li>
-      <li><a class="navlink block" href="kontak.html">Kontak</a></li>
-    </ul>
-    <button id="tema" type="button" aria-pressed="false" class="rounded-lg border border-stone-500 px-3 py-2 text-sm transition hover:bg-brand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 dark:border-stone-400 dark:hover:bg-stone-700">Mode gelap</button>
-  </nav>
+HTML;
+require __DIR__ . '/includes/head.php';
+require __DIR__ . '/includes/header.php';
+?>
   <main id="konten-utama" class="mx-auto grid max-w-5xl gap-8 px-4 py-10 md:grid-cols-3">
     <section class="rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200 p-8 shadow-md dark:from-stone-800 dark:to-stone-700 md:col-span-3 md:p-12" aria-labelledby="judul-tentang">
       <p class="inline-block rounded-full bg-brand-800 px-3 py-1 text-xs font-semibold text-white dark:bg-brand-500 dark:text-stone-900">Dipanggang sejak jam 03.00</p>
@@ -149,23 +122,4 @@
       </div>
     </section>
   </main>
-  <footer class="mx-auto mt-12 max-w-5xl border-t border-brand-200 px-4 py-8 text-center text-sm text-stone-700 dark:border-stone-700 dark:text-stone-300">
-    <nav aria-label="Navigasi footer" class="mb-4">
-      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 font-medium">
-        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="index.html">Beranda</a></li>
-        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="katalog.html">Produk</a></li>
-        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="tentang.html">Tentang</a></li>
-        <li><a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="kontak.html">Kontak</a></li>
-      </ul>
-    </nav>
-    <p class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-      <a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="mailto:halo@bulanbakery.id">halo@bulanbakery.id</a>
-      <a class="underline hover:text-brand-800 dark:hover:text-brand-300" href="tel:+62811900123">0811 900 1234</a>
-      <button type="button" data-salin="08119001234" class="rounded-md border border-stone-500 px-2.5 py-1 text-xs font-medium transition hover:bg-brand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 dark:border-stone-400 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300">Salin nomor telepon</button>
-    </p>
-    <p class="mt-3">&copy; 2026 Bulan Bakery</p>
-  </footer>
-  <a class="fixed right-4 top-4 z-40 rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700" href="admin/login.html">Login</a>
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>
