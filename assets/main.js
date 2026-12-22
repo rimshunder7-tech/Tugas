@@ -104,28 +104,19 @@ function initTab() {
 function initModalHapus() {
   var dlg = $('modal-hapus');
   if (!dlg) return;
-    var baris = null, nama = '', info = $('status-hapus');
-    semua('[data-hapus]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        baris = b.closest('tr');
-        nama = b.dataset.hapus;
-        $('modal-nama').textContent = nama;
-        dlg.showModal();
-      });
+  semua('[data-hapus]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('modal-nama').textContent = b.dataset.hapus;
+      $('modal-id').value = b.dataset.id;
+      dlg.showModal();
     });
-    $('modal-batal').addEventListener('click', function () { dlg.close(); });
-    $('modal-ya').addEventListener('click', function () {
-      if (baris) baris.remove();
-      baris = null;
-      dlg.close();
-      info.textContent = 'Produk "' + nama + '" berhasil dihapus.';
-      info.focus();
-    });
-    /* klik di luar kotak modal (area gelap) menutupnya */
-    dlg.addEventListener('click', function (e) {
-      var r = dlg.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
-    });
+  });
+  $('modal-batal').addEventListener('click', function () { dlg.close(); });
+  /* klik di area gelap menutup modal */
+  dlg.addEventListener('click', function (e) {
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
 }
 
 function initLogin() {
