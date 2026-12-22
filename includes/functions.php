@@ -16,3 +16,9 @@ function cariProduk($daftar, $id) {
     }
     return null;
 }
+// 0 = habis, 1 sampai 4 = menipis, 5 ke atas = aktif
+function tentukanStatusStok($stok) {
+    if ($stok <= 0) return 'habis';
+    if ($stok < 5) return 'menipis';
+    return 'aktif';
+}
