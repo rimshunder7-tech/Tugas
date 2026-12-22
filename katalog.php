@@ -1,6 +1,19 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
-$produk = require __DIR__ . '/includes/data-produk.php';
+require __DIR__ . '/includes/koneksi.php';
+
+$kategori = $_GET['kategori'] ?? '';
+if (!is_string($kategori)) $kategori = '';
+
+if ($kategori !== '') {
+    $stmt = $pdo->prepare('SELECT * FROM produk WHERE kategori = ?');
+    $stmt->execute([$kategori]);
+} else {
+    $stmt = $pdo->query('SELECT * FROM produk ORDER BY id');
+}
+$produk = array_map('rapikanProduk', $stmt->fetchAll());
+// isi dropdown tetap semua kategori, walau daftar sedang difilter
+$semuaKategori = $pdo->query('SELECT DISTINCT kategori FROM produk')->fetchAll(PDO::FETCH_COLUMN);
 $judul = 'Produk | Bulan Bakery';
 $deskripsi = 'Katalog lengkap Bulan Bakery: roti dan pastry beserta harga dan masa simpan.';
 $aktif = 'katalog';
@@ -11,7 +24,7 @@ require __DIR__ . '/includes/header.php';
     <h2 class="col-span-full text-3xl font-bold tracking-tight">Semua Produk</h2>
     <div class="col-span-full grid gap-3 sm:grid-cols-3">
       <label class="text-sm font-medium">Cari produk<input id="cari" type="search" class="field mt-1" placeholder="Nama atau deskripsi"></label>
-      <label class="text-sm font-medium">Kategori<select id="filter" class="field mt-1"><option value="">Semua kategori</option><?php foreach (array_unique(array_column($produk, 'kategori')) as $kat): ?><option value="<?= e($kat) ?>"><?= e($kat) ?></option><?php endforeach; ?></select></label>
+      <label class="text-sm font-medium">Kategori<select id="filter" class="field mt-1"><option value="">Semua kategori</option><?php foreach ($semuaKategori as $kat): ?><option value="<?= e($kat) ?>"<?= strcasecmp($kat, $kategori) === 0 ? ' selected' : '' ?>><?= e($kat) ?></option><?php endforeach; ?></select></label>
       <label class="text-sm font-medium">Urutkan<select id="urut" class="field mt-1"><option value="">Default</option><option value="naik">Harga termurah</option><option value="turun">Harga termahal</option></select></label>
     </div>
     <p id="status-katalog" role="status" class="col-span-full text-sm">Menampilkan <?= count($produk) ?> produk</p>

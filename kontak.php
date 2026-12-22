@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
+$produk = require __DIR__ . '/includes/data-produk.php';
 $judul = 'Kontak | Bulan Bakery';
 $deskripsi = 'Hubungi Bulan Bakery lewat email, telepon, atau form kontak.';
 $aktif = 'kontak';
@@ -48,7 +49,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div>
           <h3><button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-4" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium transition hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-700 dark:hover:bg-stone-700 dark:focus-visible:outline-brand-300">Produk apa saja yang tersedia?<span data-ikon aria-hidden="true" class="transition-transform duration-200">&#9662;</span></button></h3>
-          <div id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden class="px-5 pb-4 text-stone-700 dark:text-stone-300"><p>Coffee Buns, Kornet Coklat, Croissant, Cromboloni, dan Pretzel. Untuk stok terbaru, tanyakan lewat telepon.</p></div>
+          <div id="faq-4" role="region" aria-labelledby="faq-btn-4" hidden class="px-5 pb-4 text-stone-700 dark:text-stone-300"><p><?= e(gabungNama(array_column($produk, 'nama'))) ?>. Untuk stok terbaru, tanyakan lewat telepon.</p></div>
         </div>
       </div>
     </section>

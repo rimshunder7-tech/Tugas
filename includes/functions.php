@@ -22,3 +22,16 @@ function tentukanStatusStok($stok) {
     if ($stok < 5) return 'menipis';
     return 'aktif';
 }
+// samakan bentuk baris database dengan yang dipakai halaman
+function rapikanProduk($p) {
+    foreach (['id', 'harga', 'berat'] as $k) $p[$k] = (int) ($p[$k] ?? 0);
+    $p['status'] = strtolower($p['status'] ?? 'aktif');
+    $p['masaSimpan'] = $p['masa_simpan'] ?? '';
+    $p['alt'] = $p['alt'] ?? $p['nama'];
+    return $p;
+}
+function gabungNama($nama) {
+    if (count($nama) < 2) return implode('', $nama);
+    $akhir = array_pop($nama);
+    return implode(', ', $nama) . (count($nama) > 1 ? ',' : '') . ' dan ' . $akhir;
+}

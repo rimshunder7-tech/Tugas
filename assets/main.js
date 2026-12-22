@@ -156,7 +156,14 @@ function initKatalog() {
     status.textContent = jumlah ? 'Menampilkan ' + jumlah + ' produk' : 'Produk tidak ditemukan. Coba kata atau kategori lain.';
   }
   cari.addEventListener('input', render);
-  filter.addEventListener('change', render);
+  filter.addEventListener('change', function () {
+    /* kalau halaman sedang difilter dari URL, minta ulang ke server */
+    if (new URLSearchParams(location.search).get('kategori')) {
+      location.href = 'katalog.php' + (filter.value ? '?kategori=' + encodeURIComponent(filter.value) : '');
+    } else {
+      render();
+    }
+  });
   urut.addEventListener('change', render);
   render();
 }

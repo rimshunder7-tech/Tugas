@@ -1,7 +1,16 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
-$produk = require __DIR__ . '/includes/data-produk.php';
-$p = cariProduk($produk, (int) ($_GET['id'] ?? 1));
+require __DIR__ . '/includes/koneksi.php';
+
+$id = filter_var($_GET['id'] ?? 1, FILTER_VALIDATE_INT);
+$p = null;
+if ($id !== false) {
+    $stmt = $pdo->prepare('SELECT * FROM produk WHERE id = ?');
+    $stmt->execute([$id]);
+    $baris = $stmt->fetch();
+    if ($baris) $p = rapikanProduk($baris);
+}
+if (!$p) http_response_code(404);
 $judul = 'Detail Produk | Bulan Bakery';
 $deskripsi = 'Detail produk Bulan Bakery: harga, berat bersih, dan masa simpan.';
 $aktif = '';
