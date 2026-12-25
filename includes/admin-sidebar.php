@@ -13,7 +13,7 @@
       </nav>
       <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-brand-200 pt-4 text-sm dark:border-stone-700">
         <a class="underline" href="../index.php">Lihat situs</a>
-        <a class="underline" href="login.php">Keluar</a>
+        <form method="post" action="logout.php"><input type="hidden" name="token" value="<?= e(token()) ?>"><button type="submit" class="underline">Keluar</button></form>
         <button id="tema" type="button" aria-pressed="false" class="rounded-lg border border-stone-500 px-3 py-2 text-xs transition hover:bg-brand-100 dark:border-stone-400 dark:hover:bg-stone-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-700 dark:focus-visible:outline-brand-300">Mode gelap</button>
       </div>
     </aside>

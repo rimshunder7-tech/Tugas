@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/proteksi.php';
 require_once __DIR__ . '/../includes/crud.php';
 require __DIR__ . '/../includes/koneksi.php';
 

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/proteksi.php';
 require_once __DIR__ . '/../includes/functions.php';
 $produk = require __DIR__ . '/../includes/data-produk.php';
 $jumlah = array_count_values(array_column($produk, 'status'));

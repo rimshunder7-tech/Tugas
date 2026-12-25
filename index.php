@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
-$produk = require __DIR__ . '/includes/data-produk.php';
 $judul = 'Bulan Bakery';
 $deskripsi = 'Bulan Bakery, roti fresh setiap hari di Ketapang. Dipanggang sejak jam tiga pagi dengan bahan pilihan.';
 $aktif = 'index';
@@ -40,13 +39,32 @@ require __DIR__ . '/includes/header.php';
         </tr>
       </thead>
       <tbody class="odd:*:bg-white even:*:bg-brand-50 dark:odd:*:bg-stone-800 dark:even:*:bg-stone-900">
-        <?php foreach ($produk as $p): ?>
         <tr>
-          <th scope="row"><?= e($p['nama']) ?></th>
-          <td><?= $p['berat'] ?> g</td>
-          <td><?= formatRupiah($p['harga']) ?></td>
+          <!-- scope="row" nunjukin sel ini header buat baris ke samping -->
+          <th scope="row">Roti Coffee Buns</th>
+          <td>80 g</td>
+          <td>Rp 15.000</td>
         </tr>
-        <?php endforeach; ?>
+        <tr>
+          <th scope="row">Roti Coklat Kornet</th>
+          <td>80 g</td>
+          <td>Rp 22.000</td>
+        </tr>
+        <tr>
+          <th scope="row">Croissant</th>
+          <td>70 g</td>
+          <td>Rp 20.000</td>
+        </tr>
+        <tr>
+          <th scope="row">Cromboloni</th>
+          <td>110 g</td>
+          <td>Rp 32.000</td>
+        </tr>
+        <tr>
+          <th scope="row">Pretzel</th>
+          <td>70 g</td>
+          <td>Rp 24.000</td>
+        </tr>
       </tbody>
     </table>
     </div>
